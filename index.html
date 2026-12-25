@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c3527">
+<title>Feliz Natal, Amoreca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0c3527;--pinho:#1d6b48;--pinho2:#17583b;--vermelho:#a3162b;--ouro:#f2c14e;--neve:#fff8ea;--tinta:#2b1a14}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--noite);color:var(--neve);font:400 18px/1.5 Figtree,system-ui,sans-serif;overflow-x:hidden}
+main{position:relative;z-index:3;min-height:100vh;min-height:100dvh;max-width:460px;margin:auto;padding:58px 24px max(28px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+h1,h2,.assina{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.15;text-wrap:balance}
+h1{font-size:44px}h2{font-size:32px}
+p{text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* pisca-pisca no topo */
+#varal{position:absolute;z-index:3;top:0;left:0;width:100%;height:56px}
+#varal circle{animation:pisca 2.4s infinite alternate}
+#varal circle:nth-of-type(2n){animation-delay:-1.2s}
+#varal circle:nth-of-type(3n){animation-delay:-1.9s}
+@keyframes pisca{from{opacity:.35}60%,to{opacity:1}}
+/* neve */
+#neve{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+#neve i{position:absolute;top:-10px;border-radius:50%;background:#fff;animation:cai linear infinite}
+@keyframes cai{to{transform:translate(28px,105vh)}}
+/* árvore */
+#arvore{display:block;height:232px;margin:0 auto;flex:none;overflow:visible}
+.enf{opacity:.16;transition:opacity .8s}
+.enf.on{opacity:1}
+.enf.on .bola{filter:drop-shadow(0 0 5px #f2c14e)}
+.cartao #arvore{height:120px}
+#cena{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:16px 0}
+#cena.entra>*{animation:sobe .55s both}
+#cena.entra>*:nth-child(2){animation-delay:.1s}
+#cena.entra>*:nth-child(n+3){animation-delay:.2s}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}}
+.principal{display:block;background:var(--ouro);color:var(--tinta);border:0;border-radius:14px;padding:17px 22px;font-weight:600;width:100%;text-align:center;text-decoration:none}
+.principal:active,.opcao:active{transform:scale(.98)}
+.opcoes{display:grid;gap:11px}
+.opcao{background:var(--neve);color:var(--tinta);border:0;border-radius:14px;padding:15px 18px;text-align:left;font-weight:500}
+.dica{background:var(--vermelho);border-radius:14px;padding:15px 18px}
+.dica b{display:block;color:#ffd97a;font-weight:600}
+.pistas{list-style:none;padding:6px 18px;background:var(--vermelho);border-radius:14px}
+.pistas li{display:flex;gap:14px;align-items:center;padding:11px 0}
+.pistas li+li{border-top:1px solid #c5485a}
+.pistas svg{width:34px;height:34px;flex:none}
+.link{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px}
+/* neve que sobe e deixa tudo vermelho */
+#manto{position:fixed;inset:0;z-index:1;pointer-events:none;transform:translateY(112%);transition:transform 2.4s cubic-bezier(.3,.1,.2,1);background:var(--vermelho)}
+#manto svg{position:absolute;bottom:calc(100% - 1px);width:100%;height:60px;display:block}
+.spa #manto{transform:none}
+.onda #cena.entra>*{animation-delay:1.5s}
+.carta{background:var(--neve);color:var(--tinta);border-radius:16px;overflow:hidden}
+.carta header{background:var(--pinho2);color:var(--neve);padding:24px}
+.carta header p{color:#ffd97a;font-weight:500;margin-bottom:4px}
+.carta div{padding:22px 24px;display:grid;gap:12px}
+.assina{font-size:26px;color:var(--vermelho)}
+@media(max-height:700px){h1{font-size:38px}h2{font-size:28px}#arvore{height:180px}#cena{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#neve{display:none}}
+</style>
+</head>
+<body>
+<svg id="varal" viewBox="0 0 400 56" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<div id="neve" aria-hidden="true"></div>
+<div id="manto"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff8ea" d="M0 60V28C50 2 90 2 140 24S240 48 290 22 370 6 400 24V60Z"/><path fill="#a3162b" d="M0 60V46C50 22 90 22 140 42S240 60 290 40 370 26 400 42V60Z"/></svg></div>
+<main>
+  <svg id="arvore" viewBox="0 0 260 250" aria-hidden="true"></svg>
+  <section id="cena" aria-live="polite"></section>
+</main>
+<script>
+// ===== TUDO QUE DÁ PRA TROCAR FICA AQUI =====
+const PRESENTE = {
+  ela: "Amoreca",
+  ele: "Amoreco",
+  // Cada opção: [texto do botão, resposta que aparece depois]. Com "errou" no fim, ela tem que tentar de novo.
+  perguntas: [
+    { p: "Quem de nós dois se apaixonou primeiro?", dica: "Está aqui em casa, com a gente.", o: [
+      ["Eu, com certeza", "Anotado. Vou usar isso contra você pra sempre."],
+      ["Você, óbvio", "E eu achando que tinha disfarçado bem."],
+      ["Os dois juntos", "Resposta de quem não quer briga no Natal."]] },
+    { p: "Quem demora mais pra ficar pronto?", dica: "Fica num lugar fechado. Não é a geladeira.", o: [
+      ["Eu, mas vale a pena", "“Só mais cinco minutinhos”, ela disse, faz uma hora. Mas vale cada minuto, e eu esperaria de novo."],
+      ["Você", "Mentira no Natal? O Papai Noel está vendo."],
+      ["Próxima pergunta", "Quem foge da pergunta já respondeu."]] },
+    { p: "Qual foi um dos seus lugares preferidos na Austrália?", dica: "É onde a gente guarda o que tem valor.", o: [
+      ["Central Park", "Legalzinho, mas não é esse.", "errou"],
+      ["A pedra em Gordons", "Acertou! Eu voltava pra lá agora."],
+      ["A escola que você trabalhou nas Northern Beaches", "Kkkkk essa não! Nem pagando em dólar.", "errou"]] },
+    { p: "Pronta pra procurar?", dica: "Só abre pra quem sabe o segredo.", o: [
+      ["Prontíssima", "Isso aí. Alonga antes, por segurança."],
+      ["Só se for presente", "Interesseira. Mas é, sim."]] }
+  ],
+  mensagem: [
+    "A gente já atravessou o mundo e morou dois anos na Austrália. Foi lá que eu tive certeza: com você, qualquer lugar vira casa.",
+    "A sandália é pra todos os lugares aonde a gente ainda vai. O spa é pra você descansar entre um e outro."
+  ]
+};
+// ============================================
+
+const $ = s => document.querySelector(s), cena = $("#cena"), CH = "presente-amoreca";
+const N = PRESENTE.perguntas.length;
+let passo = 0;
+try { passo = Math.min(+localStorage.getItem(CH) || 0, N + 3); } catch {}
+
+// Um enfeite por pista: coração, relógio, chinelo australiano e chave
+const ENFEITES = [
+  `<circle class="bola" r="17" fill="#c9243d"/><path fill="#fff8ea" d="M0 9C-12 1-9-8-4-8-1-8 0-5 0-4 0-5 1-8 4-8 9-8 12 1 0 9Z"/>`,
+  `<circle class="bola" r="17" fill="#f2c14e"/><circle r="11" fill="#fff8ea"/><path d="M0-7V0L5 3" fill="none" stroke="#2b1a14" stroke-width="2.4" stroke-linecap="round"/>`,
+  `<circle class="bola" r="17" fill="#3aa7b5"/><path fill="#fff8ea" d="M0-12C6-12 7-5 5 0 4 4 5 6 4 9 3 13-3 13-4 9-5 6-4 4-5 0-7-5-6-12 0-12Z"/><path d="M-4.500 1 0-7 4.500 1" fill="none" stroke="#c9243d" stroke-width="2.4" stroke-linecap="round"/>`,
+  `<circle class="bola" r="17" fill="#c9243d"/><g fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"><circle cx="-5" r="4.500"/><path d="M0 0H10M9 0V5M5 0V4"/></g>`
+];
+const LUGAR = [[130, 84], [98, 132], [166, 146], [112, 192]];
+const LUZES = [[[113, 68], [146, 62]], [[134, 122], [160, 112]], [[128, 158], [84, 156]], [[70, 204], [152, 196], [190, 206]]];
+
+$("#arvore").innerHTML = `<rect x="117" y="218" width="26" height="28" rx="3" fill="#7a4a2b"/>
+  <path fill="#17583b" d="M130 112 218 214Q130 236 42 214Z"/><path fill="#1d6b48" d="M130 66 200 158Q130 178 60 158Z"/><path fill="#25805a" d="M130 26 180 102Q130 119 80 102Z"/>` +
+  ENFEITES.map((e, i) => `<g class="enf">${LUZES[i].map(([x, y]) => `<circle class="bola" cx="${x}" cy="${y}" r="4.500" fill="#ffe08a"/>`).join("")}<g transform="translate(${LUGAR[i]})">${e}</g></g>`).join("") +
+  `<g class="enf"><path class="bola" fill="#f2c14e" d="M130 2 137 18 154 19.500 141 31 145 48 130 39 115 48 119 31 106 19.500 123 18Z"/></g>`;
+
+{ // varal de luzes e neve
+  let h = '<path d="M-10 4Q60 50 133 10T270 10 410 6" fill="none" stroke="#071f17" stroke-width="2.500"/>', cor = ["#f2c14e", "#ef5468", "#6fd3a0", "#7fd4e0"];
+  const y = [22, 27, 28, 24, 15, 9, 5, 4, 7, 11, 13, 12, 8];
+  y.forEach((v, i) => h += `<circle cx="${18 + i * 30}" cy="${v + 9}" r="6" fill="${cor[i % 4]}"/>`);
+  $("#varal").innerHTML = h;
+  let n = "";
+  for (let i = 0; i < 26; i++) { const t = 2 + Math.random() * 4, d = 8 + Math.random() * 9; n += `<i style="left:${Math.random() * 100}%;width:${t}px;height:${t}px;opacity:${.3 + Math.random() * .45};animation-duration:${d}s;animation-delay:-${Math.random() * d}s"></i>`; }
+  $("#neve").innerHTML = n;
+}
+
+// O voucher fica criptografado em voucher.bin e só abre com o código do segundo cartão.
+let linkVoucher = "";
+const limpa = t => t.normalize("NFD").replace(/[^a-z0-9]/gi, "").toUpperCase();
+async function destranca(codigo) {
+  const r = await fetch("voucher.bin", { cache: "no-store" });
+  if (!r.ok) throw Error("rede");
+  const d = new Uint8Array(await r.arrayBuffer()), te = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", te.encode(limpa(codigo)), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: d.slice(0, 16), iterations: 600000 }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  let pdf;
+  try { pdf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: d.slice(16, 28) }, k, d.slice(28)); } catch { return false; }
+  linkVoucher = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+  try { localStorage.setItem(CH + "-codigo", codigo); } catch {}
+  return true;
+}
+
+// Barulhinhos, feitos na hora pelo próprio celular (sem arquivo de som)
+let audio;
+function nota(freq, quando = 0, dura = .5, vol = .16, tipo = "sine", ate) {
+  const t = audio.currentTime + .02 + quando, o = audio.createOscillator(), g = audio.createGain();
+  o.type = tipo; o.frequency.setValueAtTime(freq, t);
+  if (ate) o.frequency.exponentialRampToValueAtTime(ate, t + dura);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dura);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dura + .05);
+}
+const sino = (f, q, d = .9) => { nota(f, q, d); nota(f * 2.76, q, d * .4, .04); };
+const SONS = {
+  toque: () => nota(420, 0, .11, .2, "sine", 900),
+  pista: () => [1047, 1319, 1568, 2093].forEach((f, i) => sino(f, i * .09)),
+  errou: () => [311, 294, 277].forEach((f, i) => nota(f, i * .24, .22, .13, "triangle")) || nota(262, .72, .8, .15, "triangle", 185),
+  juntou: () => [784, 988, 1175, 1568, 1976].forEach((f, i) => sino(f, i * .07)),
+  // Jingle Bells, começo do refrão
+  festa: () => [[659, 0], [659, .25], [659, .5], [659, 1], [659, 1.25], [659, 1.5], [659, 2], [784, 2.25], [523, 2.5], [587, 2.875], [659, 3]].forEach(([f, q], i) => sino(f * 2, q, i === 10 ? 1.8 : .7))
+};
+function som(nome) {
+  try {
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state !== "running") audio.resume();
+    SONS[nome]();
+  } catch {}
+}
+
+const acende = n => document.querySelectorAll(".enf").forEach((e, i) => e.classList.toggle("on", i < n));
+function mostra(html, botao) {
+  cena.classList.remove("entra"); cena.innerHTML = html; void cena.offsetWidth; cena.classList.add("entra"); scrollTo(0, 0);
+  if (botao && $("button.principal")) $("button.principal").onclick = () => { som("toque"); botao(); };
+}
+function vai(n) { passo = n; try { localStorage.setItem(CH, n); } catch {} desenha(); }
+
+function desenha() {
+  const { ela, ele, perguntas, mensagem } = PRESENTE, fim = passo === N + 3, corpo = document.body.classList;
+  corpo.toggle("spa", fim); corpo.toggle("onda", fim); corpo.remove("cartao");
+  acende(fim ? N + 1 : Math.min(Math.max(passo - 1, 0), N));
+  if (passo === 0) {
+    mostra(`<h1>Feliz Natal, ${ela}!</h1><p>Escondi seu presente. Boa sorte.</p><button class="principal">Começar</button>`, () => vai(1));
+  } else if (passo <= N) {
+    const q = perguntas[passo - 1];
+    mostra(`<h2>${q.p}</h2><div class="opcoes">${q.o.map(o => `<button class="opcao">${o[0]}</button>`).join("")}</div>`);
+    document.querySelectorAll(".opcao").forEach((b, i) => b.onclick = () => {
+      if (q.o[i][2]) {
+        som("errou");
+        return mostra(`<h2>${q.o[i][1]}</h2><button class="principal">Tentar de novo</button>`, desenha);
+      }
+      som("pista");
+      acende(passo);
+      mostra(`<h2>${q.o[i][1]}</h2><p class="dica"><b>Pista ${passo}</b>${q.dica}</p><button class="principal">${passo === N ? "Juntar as pistas" : "Próxima"}</button>`, () => { if (passo === N) som("juntou"); vai(passo + 1); });
+    });
+  } else if (passo === N + 1) {
+    mostra(`<h2>Agora junta tudo.</h2><ul class="pistas">${perguntas.map((q, i) => `<li><svg viewBox="-18 -18 36 36" aria-hidden="true">${ENFEITES[i]}</svg><span>${q.dica}</span></li>`).join("")}</ul><p>Já sabe onde é?</p><button class="principal">Já sei!</button>`, () => vai(N + 2));
+  } else if (passo === N + 2) {
+    mostra(`<h2>Então me leva até lá.</h2><p>Se errar o lugar, vale um beijo e outra tentativa.</p>${linkVoucher ? '<button class="principal">Continuar</button>' : ""}<button class="link">Ver as pistas de novo</button>`, () => vai(N + 3));
+    $(".link").onclick = () => vai(N + 1);
+  } else {
+    mostra(`<h2>Agora pode tirar a sandália.</h2><p>O segundo presente é pra aproveitar descalça.</p><button class="principal">Ver o que é</button>`, () => {
+      som("festa"); corpo.remove("onda"); corpo.add("cartao");
+      mostra(`<article class="carta"><header><p>${ela}, você ganhou</p><h2>Um day spa no Grand Hyatt São Paulo</h2></header><div>${mensagem.map(m => `<p>${m}</p>`).join("")}<p>Feliz Natal. Te amo.</p><p class="assina">${ele}</p></div></article><a class="principal" target="_blank" href="${linkVoucher}">Abrir meu voucher</a><button class="link">Ver tudo de novo</button>`);
+      $(".link").onclick = () => vai(0);
+    });
+  }
+}
+
+// O segundo cartão abre este mesmo site com #c=CODIGO: destranca e vai direto pro final.
+addEventListener("hashchange", () => location.reload());
+async function abreFinal(codigo) {
+  acende(N);
+  mostra("<h2>Só um instante...</h2>");
+  try {
+    if (await destranca(codigo)) return vai(N + 3);
+    mostra("<h2>Não abriu.</h2><p>Aponta a câmera pro cartão de novo.</p>");
+  } catch {
+    mostra('<h2>A internet falhou.</h2><p>Confere o sinal e tenta mais uma vez.</p><button class="principal">Tentar de novo</button>', () => abreFinal(codigo));
+  }
+}
+const doQR = new URLSearchParams(location.hash.slice(1)).get("c");
+let salvo = null;
+try { salvo = localStorage.getItem(CH + "-codigo"); } catch {}
+if (doQR) abreFinal(doQR);
+else if (passo === N + 3 && salvo) abreFinal(salvo);
+else { if (passo === N + 3) passo = 0; desenha(); }
+</script>
+</body>
+</html>

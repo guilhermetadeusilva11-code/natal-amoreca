@@ -151,7 +151,6 @@ async function destranca(codigo) {
   let pdf;
   try { pdf = await abre(d); convite = new TextDecoder().decode(await abre(c)); } catch { return false; }
   linkVoucher = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
-  try { localStorage.setItem(CH + "-codigo", codigo); } catch {}
   return true;
 }
 
@@ -233,10 +232,8 @@ async function abreFinal(codigo) {
   }
 }
 const doQR = new URLSearchParams(location.hash.slice(1)).get("c");
-let salvo = null;
-try { salvo = localStorage.getItem(CH + "-codigo"); } catch {}
 if (doQR) abreFinal(doQR);
-else if (passo === N + 3 && salvo) abreFinal(salvo);
+// Sem código no link é o cartão 1: se já tinha chegado no final, recomeça.
 else { if (passo === N + 3) passo = 0; desenha(); }
 </script>
 </body>
